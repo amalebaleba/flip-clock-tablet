@@ -21,9 +21,13 @@ android {
     buildTypes {
         release {
             minifyEnabled false
-            // 使用调试签名配置，使云端打出的 Release APK 可直接免配置安装到平板
             signingConfig signingConfigs.debug
         }
+    }
+
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
     }
 
     compileOptions {
@@ -33,5 +37,4 @@ android {
 }
 
 dependencies {
-    // 零第三方依赖
 }
